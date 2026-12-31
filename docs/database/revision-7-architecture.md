@@ -1,6 +1,6 @@
 # PMO Tracker database architecture — Revision 7
 
-Phase 3 · Supabase Foundation. The canonical PMO Tracker PRD v1.1 Final is the product source of truth in restricted project context. The [public specification](../product/public-product-specification.md) summarizes the product for contributors. R7 combines the original [R6 migration](../../supabase/migrations/20261229125525_init_pmo_tracker_schema.sql) and the [R7 increment](../../supabase/migrations/20261230160349_protect_technical_columns_and_link_reviews.sql). Local PostgreSQL 17.12 validation is complete. Hosted Development migration is pending separate authorization.
+Phase 3 · Supabase Foundation. The canonical PMO Tracker PRD v1.1 Final is the product source of truth in restricted project context. The [public specification](../product/public-product-specification.md) summarizes the product for contributors. R7 combines the original [R6 migration](../../supabase/migrations/20261229125525_init_pmo_tracker_schema.sql) and the [R7 increment](../../supabase/migrations/20261230160349_protect_technical_columns_and_link_reviews.sql). Local PostgreSQL 17.12 validation is complete. Hosted Development R7 has been applied and validated. See the [Hosted Development acceptance](validation-report.md#hosted-development-acceptance).
 
 ## Entity relationships
 

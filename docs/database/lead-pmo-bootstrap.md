@@ -12,7 +12,7 @@ This procedure provisions the first active `lead_pmo` profile after the approved
 
 ## One-time SQL Editor operation
 
-Run this only as the trusted database administrator, after confirming the preconditions. Replace every placeholder. The local bootstrap path was validated with synthetic fixtures. The Hosted Development bootstrap is pending separate authorization. See the [validation report](validation-report.md).
+Run this only as the trusted database administrator, after confirming the preconditions. Replace every placeholder. The local bootstrap path was validated with synthetic fixtures. The Hosted Development bootstrap was completed and accepted. Apply this procedure only to a fresh target with separate authorization. See the [validation report](validation-report.md).
 
 ```sql
 BEGIN;

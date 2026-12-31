@@ -1,10 +1,10 @@
 # PMO Tracker — Hosted Development migration runbook
 
-**Future procedure. G6 authorizes documentation only.** The current target has not been inspected or migrated as part of G6. Use this procedure only after a separately approved Development change window. Local R6, populated R7 and the disposable clean database are validation environments.
+**Hosted Development is on R7.** H3 applied the two approved migrations, H4 passed read-only validation, H5 completed the one-time Initial Lead PMO bootstrap, and H6 integrated the generated public types. See the [Hosted Development acceptance](validation-report.md#hosted-development-acceptance) for the sanitized record. Use the procedure below only for a separately authorized target or change window.
 
 ## 1. Pre-deployment verification
 
-1. Confirm the target project and its exact Development project ref in the Supabase Dashboard and the approved change record. Check that the operator has the intended organization/project access and a direct administrative database connection to that target. Keep connection details and credentials in approved secret storage.
+1. Confirm the target project and its exact Development project ref in the Supabase Dashboard and the approved change record. Check that the operator has the intended organization/project access and an approved administrative database connection with certificate and hostname verification. Keep connection details and credentials in approved secret storage.
 2. Work from a reviewed checkout. Confirm the migration directory contains the approved files and no staged bundle changes. Compare hashes with the following manifest.
 
    | Order | File | SHA-256 |
@@ -28,17 +28,17 @@ Use the Supabase CLI version approved for the window. Examples below follow CLI 
 ```bash
 supabase --version
 supabase migration list --remote="$DEVELOPMENT_PROJECT_REF"
-supabase db push --dry-run --remote="$DEVELOPMENT_PROJECT_REF"
+supabase db push --dry-run --skip-vault --remote="$DEVELOPMENT_PROJECT_REF"
 ```
 
-On a fresh target the dry run must list exactly the two approved timestamps, R6 then R7. Check the CLI's transaction behavior for that version and use the deployment change record to authorize the execution. The full clean validation used one atomic transaction for the ordered pair. A CLI deployment can record success per migration, so its operator must handle a partial success between R6 and R7.
+Use the dry run only with a verified connection path that avoids temporary remote login roles or other remote writes. H3 used an explicit password-free Session Pooler URL with TLS `verify-full` and an approved temporary `PGPASSFILE`. On a fresh target the dry run must list exactly the two approved timestamps, R6 then R7. Check the CLI's transaction behavior for that version and use the deployment change record to authorize the execution. The full clean validation used one atomic transaction for the ordered pair. A CLI deployment can record success per migration, so its operator must handle a partial success between R6 and R7.
 
 ```bash
-supabase db push --remote="$DEVELOPMENT_PROJECT_REF"
+supabase db push --skip-vault --remote="$DEVELOPMENT_PROJECT_REF"
 supabase migration list --remote="$DEVELOPMENT_PROJECT_REF"
 ```
 
-Keep the confirmation prompt and review it before accepting. Use no seed data. Verify that both migration versions were recorded. For any separately authorized manual execution path, document the exact file hashes, transaction boundaries and catalog evidence, and reconcile the version registry through the approved operational process. Registration is distinct from executing DDL. [Supabase deployment migrations](https://supabase.com/docs/guides/deployment/database-migrations) · [CLI v3 targeting](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3)
+Keep the confirmation prompt and review it before accepting. Exclude seed data, custom roles, and Vault changes. Verify that both migration versions were recorded. For any separately authorized manual execution path, document the exact file hashes, transaction boundaries and catalog evidence, and reconcile the version registry through the approved operational process. Registration is distinct from executing DDL. [Supabase deployment migrations](https://supabase.com/docs/guides/deployment/database-migrations) · [CLI v3 targeting](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3)
 
 ## 3. Verify before enabling writes
 
@@ -49,17 +49,17 @@ Keep the confirmation prompt and review it before accepting. Use no seed data. V
 
 ## 4. Trusted first Lead PMO
 
-Use the [one-time bootstrap procedure](lead-pmo-bootstrap.md) only after the migration and security checks pass and the provisioning action has been authorized. Provision the intended person in Supabase Auth through the approved admin workflow. Confirm no active Lead and no existing marker. Use the approved database session with `session_user = 'postgres'`, no Auth JWT and a nonblank change reference. Insert the Auth UUID, name, email and initial Lead access in a single transaction. Verify the private singleton marker, matching UUID and audit reference. Preserve the operator's administrative audit entry. Subsequent provisioning is handled by the authenticated Lead. Never delete a marker to retry bootstrap.
+The Hosted Development bootstrap is complete and its marker was verified after commit. For a fresh approved environment, use the [one-time bootstrap procedure](lead-pmo-bootstrap.md) only after the migration and security checks pass and the provisioning action has been authorized. Provision the intended person in Supabase Auth through the approved admin workflow. Confirm no active Lead and no existing marker. Use the approved database session with `session_user = 'postgres'`, no Auth JWT and a nonblank change reference. Insert the Auth UUID, name, email and initial Lead access in a single transaction. Verify the private singleton marker, matching UUID and audit reference. Preserve the operator's administrative audit entry. Subsequent provisioning is handled by the authenticated Lead. Never delete a marker to retry bootstrap.
 
 ## 5. Generate database types
 
-After comparing the hosted catalog, generate public TypeScript definitions through the verified Development ref. Write to a temporary reviewed output and compare it before introducing a repository types artifact. Public CLI schema types describe shape, not RLS or the client write allowlists. Continue using explicit allowed payloads for writes.
+The accepted Hosted Development types are in `src/lib/supabase/database.types.ts`, and the client uses `createClient<Database>()`. After a separately approved schema change and catalog comparison, regenerate public TypeScript definitions through the verified Development ref. Write to a temporary reviewed output and compare it before introducing a repository types artifact. Public CLI schema types describe shape, not RLS or the client write allowlists. Continue using explicit allowed payloads for writes.
 
 ```bash
 supabase gen types --lang typescript --remote="$DEVELOPMENT_PROJECT_REF" --schema public > "$TYPES_OUTPUT"
 ```
 
-Set `TYPES_OUTPUT` to an approved writable path. Confirm the generated types include expected tables and RPC signatures, with no private schema. A later approved frontend change can adopt the generated file and run lint/build. [Supabase CLI v3 type generation](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3) · [CLI gen types reference](https://supabase.com/docs/reference/cli/supabase-gen-types)
+Set `TYPES_OUTPUT` to an approved writable path. Confirm the generated types include expected tables and RPC signatures, with no private schema. Validate the generated file before adoption, then run lint, the TypeScript build check, and the local frontend build. [Supabase CLI v3 type generation](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3) · [CLI gen types reference](https://supabase.com/docs/reference/cli/supabase-gen-types)
 
 ## 6. Failure and recovery
 
