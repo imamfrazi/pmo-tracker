@@ -1,8 +1,10 @@
 # PMO Tracker
 
-PMO Tracker adalah fondasi aplikasi web internal responsif untuk pemantauan portofolio proyek dan pelaporan PMO Bitgroup Asia. Repository saat ini berada pada **Phase 1 — Environment & Repository Setup**. Empat halaman modul sudah memiliki route dan komponen placeholder; fitur bisnis MVP belum diimplementasikan.
+PMO Tracker adalah aplikasi web internal responsif untuk pemantauan portofolio proyek dan pelaporan PMO. Kode sumber berada di repository GitHub publik. Proyek berada pada **Phase 3 — Supabase Foundation**. Empat halaman modul tersedia sebagai placeholder. Database Revision 7 sudah diimplementasikan dan divalidasi secara lokal.
 
-Dokumen kebutuhan produk kanonis adalah [`docs/product/PMO_Tracker_PRD_v1.1_FINAL.pdf`](docs/product/PMO_Tracker_PRD_v1.1_FINAL.pdf). Implementasi harus mengikuti PRD dan fase pengembangan yang telah disetujui.
+**Product Owner:** Imam Fachrul Razi · **Organisasi:** Bitgroup Asia.
+
+PMO Tracker PRD v1.1 Final tetap menjadi sumber kebenaran kebutuhan produk dan disediakan melalui konteks proyek dengan akses terbatas. [Public Product Specification](docs/product/public-product-specification.md) adalah referensi publik yang sudah disanitasi. Konfirmasi kebutuhan yang bergantung pada konteks terbatas kepada Product Owner sebelum mengimplementasikannya.
 
 ## Teknologi saat ini
 
@@ -17,13 +19,14 @@ Dependency yang terpasang di `package.json` mencakup:
 - Lucide React
 - Supabase JavaScript SDK
 
-Supabase SDK dan konfigurasi client tersedia, tetapi client belum digunakan oleh aplikasi. Database, autentikasi, RLS, dan RPC belum diimplementasikan. GitHub digunakan sebagai repository; konfigurasi deployment Vercel belum tersedia di repository ini.
+SDK dan konfigurasi client Supabase tersedia. Halaman placeholder belum terhubung ke workflow database atau Auth. Database R7 memiliki schema PostgreSQL, profile berbasis Supabase Auth, RLS, privilege kolom, RPC, dan audit. GitHub digunakan sebagai repository. Konfigurasi deployment Vercel belum tersedia di repository ini.
 
 ## Struktur repository
 
 ```text
 .
-├── docs/product/              # PRD produk
+├── docs/product/              # Spesifikasi produk publik
+├── docs/database/             # Arsitektur, validasi, evidence dan runbook
 ├── public/                    # Aset statis
 ├── src/
 │   ├── app/
@@ -37,7 +40,9 @@ Supabase SDK dan konfigurasi client tersedia, tetapi client belum digunakan oleh
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
-├── supabase/                  # Konfigurasi lokal dan README Supabase
+├── supabase/
+│   ├── migrations/            # Initial R6 dan incremental R7
+│   └── tests/database/        # Suite pgTAP
 ├── .env.example               # Nama variabel environment tanpa nilai
 ├── components.json            # Konfigurasi shadcn
 ├── package.json
@@ -72,7 +77,7 @@ npm run lint
 npm run build
 ```
 
-`lint` menjalankan ESLint. `build` menjalankan pemeriksaan TypeScript melalui `tsc -b`, lalu membuat production build dengan Vite. Belum ada script test di `package.json`.
+`lint` menjalankan ESLint. `build` memeriksa TypeScript melalui `tsc -b` dan membuat production build dengan Vite. Suite database dijalankan terpisah melalui pgTAP. Lihat [rencana regresi R7](docs/database/revision-7-test-plan.md).
 
 ## Environment
 
@@ -85,8 +90,15 @@ VITE_SUPABASE_PUBLISHABLE_KEY=
 
 Keduanya disiapkan untuk konfigurasi Supabase. Karena client Supabase belum digunakan aplikasi, variabel tersebut belum diperlukan untuk menjalankan halaman placeholder saat ini. Jika konfigurasi lokal Supabase diperlukan untuk pekerjaan berikutnya, gunakan `.env.local` yang tidak dikomit dan isi hanya dengan nilai project yang sah. Jangan menaruh service-role key di frontend.
 
-## Arsitektur yang direncanakan
+## Status database dan deployment
 
-Blueprint target mencakup Supabase PostgreSQL, Supabase Auth, RLS, dan database functions/RPC untuk operasi sensitif. Itu adalah arsitektur yang direncanakan, bukan status implementasi saat ini. Jangan menganggap layanan atau kontrol keamanan tersebut sudah aktif hanya karena dependency atau konfigurasi client tersedia.
+**Validasi database lokal selesai dan sign-off teknis lokal G7 untuk R7 telah diterima Product Owner.** Populated upgrade lulus 53/53 assertion pgTAP, 29/29 pemeriksaan concurrency, dan 63/63 pemeriksaan Data API dengan JWT asli. Clean install lulus 167/167 assertion dalam 10 suite. Angka tersebut mencakup pengujian berulang pada jalur instalasi berbeda.
 
-Struktur fitur di `src/features/` juga merupakan arah arsitektur yang direncanakan. Struktur repository saat ini menggunakan `src/pages/`; perubahan struktur dilakukan hanya sebagai bagian dari tugas yang disetujui. Perluasan MVP dan perpindahan fase memerlukan persetujuan Product Owner.
+**Hosted Development migration berstatus NOT APPLIED.** Sign-off G7 berlaku untuk database lokal Phase 3. Deployment, bootstrap, dan perpindahan fase memerlukan persetujuan terpisah.
+
+- [Arsitektur database R7](docs/database/revision-7-architecture.md)
+- [Laporan validasi lokal](docs/database/validation-report.md)
+- [Ringkasan bukti validasi publik](docs/database/evidence/README.md)
+- [Runbook Hosted Development](docs/database/hosted-development-runbook.md)
+
+Struktur frontend saat ini menggunakan `src/pages/`. Perpindahan fase, perubahan struktur fitur, dan perluasan MVP mengikuti scope yang disetujui Product Owner.

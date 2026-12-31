@@ -7,17 +7,16 @@
 - Product Owner: Imam Fachrul Razi — Lead PMO.
 - Product type: Internal responsive web application.
 - Repository name: `pmo-tracker`.
+- Repository visibility: public.
 - Previous product name: PMO Central.
 
 Use **PMO Tracker** in all new UI labels, documentation, code references, and implementation outputs. Do not use the previous product name unless referring to historical context.
 
 ## 2. Product Source of Truth
 
-The canonical product requirements document is:
+The canonical **PMO Tracker PRD v1.1 Final** is the **Single Source of Truth (SSOT)** for all product requirements, business processes, business rules, roles, workflows, and acceptance criteria. Authorized maintainers provide it through restricted project context.
 
-`docs/product/PMO_Tracker_PRD_v1.1_FINAL.pdf`
-
-This document is the **Single Source of Truth (SSOT)** for all product requirements, business processes, business rules, roles, workflows, and acceptance criteria.
+The [Public Product Specification](docs/product/public-product-specification.md) is a sanitized contributor reference. Confirm any requirement that depends on restricted context with the Product Owner. If that context is unavailable, leave the requirement unresolved and do not infer it from the public reference or implementation.
 
 Rules:
 - Follow the finalized PRD v1.1.
@@ -28,10 +27,7 @@ Rules:
 - Do not modify the PRD or replace its contents without explicit approval.
 - Do not duplicate the entire PRD inside this file. Refer to the PRD for detailed requirements.
 
-Preserve the three existing spreadsheet structures:
-1. Dashboard PMO.
-2. Project Portfolio.
-3. Weekly PMO Sync.
+Preserve existing reporting structures as defined in the approved project context.
 
 Note: The previous product name was PMO Central. Any relationship between historical PRD filenames and the current canonical PRD must be verified before treating separate documents as equivalent.
 
@@ -69,7 +65,7 @@ Never turn PMO Tracker into a Jira replacement or duplicate developer task manag
 
 ### Current Phase
 
-**Phase 1 — Environment & Repository Setup.**
+**Phase 3 — Supabase Foundation.**
 
 Development phases must follow the approved technical development roadmap. Do not proceed to another phase without explicit Product Owner approval.
 
@@ -83,10 +79,14 @@ The following describes the known repository baseline:
 - React Router is installed.
 - Shared application layout and four main page routes are available.
 - The four module pages are currently placeholders, not completed business features.
-- Supabase client configuration exists, but application-level backend integration has not yet been implemented.
-- Supabase database schema, migrations, Auth workflows, RLS policies, and RPC functions have not yet been implemented.
+- Supabase client configuration exists. The placeholder pages do not yet use it for end-to-end workflows.
+- Database Revision 7 consists of the original R6 migration and one incremental R7 migration. It includes the portfolio, weekly reporting and review schema, Auth-backed profiles, RLS, explicit privileges, RPCs, and audit controls.
+- Local database validation is complete. R7 passed a populated upgrade with targeted pgTAP, concurrency and genuine-JWT checks, plus a clean install with 167/167 pgTAP assertions.
+- The Product Owner accepted G7 local database sign-off for Revision 7. The project remains in Phase 3. Hosted Development migration is **NOT APPLIED**. Deployment, bootstrap and subsequent phase work require separate Product Owner authorization.
 - GitHub repository and feature branch workflow are in use.
-- Vercel deployment configuration is still part of the Phase 1 setup.
+- Vercel repository deployment configuration is pending.
+
+Use the [R7 architecture](docs/database/revision-7-architecture.md), [local validation report](docs/database/validation-report.md), and [public validation evidence](docs/database/evidence/README.md) for the installed design and validation baseline. Follow the [Hosted Development runbook](docs/database/hosted-development-runbook.md) only when execution is approved. Keep the published R6 and R7 migration files and hashes intact.
 
 This section is a development-status snapshot, not a permanent architectural specification. Update it when the Product Owner approves a phase transition or when implementation status materially changes.
 
@@ -128,7 +128,7 @@ The following rules are product requirements. They must be preserved during impl
 ### Reporting Metrics
 
 - Reporting compliance: projects in the reporting scope with Submitted, Revision Required, or Reviewed status divided by total snapshot scope.
-- Review completion: projects with Reviewed status divided by total snapshot scope.
+- Review completion counts reviewed reports independently of submission compliance. The KPI denominator and implementation remain a Product Owner decision. R7 does not implement the KPI.
 
 Do not implement these rules merely because they are listed here. Implementation must be authorized by the active development phase and the specific task.
 
@@ -146,7 +146,7 @@ Do not implement these rules merely because they are listed here. Implementation
 
 ### Project Manager
 
-- Access assigned projects only.
+- Access the current portfolio for assigned projects. Weekly reports and review history follow the immutable period snapshot, including when the current project assignment changes.
 - Create and edit own drafts.
 - Submit and resubmit weekly updates.
 - View review feedback.
@@ -157,7 +157,7 @@ Do not implement these rules merely because they are listed here. Implementation
 
 AE is not a user role or separate account in the MVP.
 
-These are product-level access requirements. Actual authorization must be enforced through the appropriate backend mechanisms when the relevant backend phase is approved.
+The R7 database enforces these access boundaries through Auth-backed profiles, column privileges, RLS and trusted RPCs. Frontend workflows must preserve the same boundaries.
 
 ## 8. Technology Stack and Target Architecture
 
