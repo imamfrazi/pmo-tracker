@@ -82,9 +82,10 @@ The following describes the known repository baseline:
 - Supabase client configuration exists. The placeholder pages do not yet use it for end-to-end workflows.
 - Database Revision 7 consists of the original R6 migration and one incremental R7 migration. It includes the portfolio, weekly reporting and review schema, Auth-backed profiles, RLS, explicit privileges, RPCs, and audit controls.
 - Local database validation is complete. R7 passed a populated upgrade with targeted pgTAP, concurrency and genuine-JWT checks, plus a clean install with 167/167 pgTAP assertions.
-- The Product Owner accepted G7 local database sign-off for Revision 7. The project remains in Phase 3. Hosted Development migration is **NOT APPLIED**. Deployment, bootstrap and subsequent phase work require separate Product Owner authorization.
+- The Product Owner accepted the G7 local sign-off for R7. Hosted Development has R6 and R7 applied, H4 read-only validation passed, and the one-time Initial Lead PMO bootstrap was accepted. Public signup is disabled. The Supabase client uses generated public-schema types.
+- Phase 3 technical implementation is complete. Final Git integration and Phase 3 sign-off require Product Owner approval at H7-B. Phase 4 has not started.
 - GitHub repository and feature branch workflow are in use.
-- Vercel repository deployment configuration is pending.
+- Verify the Vercel Git integration and target environments before any authorized push or merge. Production deployment requires separate authorization.
 
 Use the [R7 architecture](docs/database/revision-7-architecture.md), [local validation report](docs/database/validation-report.md), and [public validation evidence](docs/database/evidence/README.md) for the installed design and validation baseline. Follow the [Hosted Development runbook](docs/database/hosted-development-runbook.md) only when execution is approved. Keep the published R6 and R7 migration files and hashes intact.
 

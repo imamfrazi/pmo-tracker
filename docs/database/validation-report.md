@@ -1,6 +1,6 @@
 # PMO Tracker database validation — G3 through R7
 
-**Local R7 validation complete.** The populated upgrade and the clean installation both passed. Hosted Development migration has not been applied. This report preserves the G6 baseline for Phase 3. The Product Owner accepted G7 local technical sign-off for R7 and the documented limits on version proof, history preservation and transaction patterns. The [public evidence summary](evidence/README.md) lists the results and the restricted archive reference for authorized maintainers.
+**Local R7 validation complete.** The populated upgrade and the clean installation both passed. The local results below preserve the Phase 3 database validation baseline. See [Hosted Development acceptance](#hosted-development-acceptance) for the subsequent hosted checks. The Product Owner accepted G7 local technical sign-off for R7 and the documented limits on version proof, history preservation and transaction patterns. The [public evidence summary](evidence/README.md) lists the results and the restricted archive reference for authorized maintainers.
 
 ## Actual results and scope
 
@@ -55,4 +55,26 @@ Numbers are passing assertions. Dashes indicate suites outside that run's scope.
 | R7 rehearsal, apply and integration | The repository guard was adapted in memory to permit exactly six hash-pinned R7 source additions while retaining 101 prior hashes. The disk wrapper stayed unchanged. The post-upgrade runner switched its comparison from the R6 catalog to the verified R7 catalog. Existing test assertions stayed unchanged. |
 | R7 clean startup | The runner distinguished Docker metadata before and after startup and verified the selected network and mount before applying migrations. The catalog reader was corrected for SQL NULL rows and the Auth section's result index. These retries reused the same disposable resources before app migrations and pgTAP. |
 
-Review Completion remains a product decision. Any future Hosted Development migration, bootstrap and verification require authorization under the [deployment runbook](hosted-development-runbook.md).
+## Hosted Development acceptance
+
+| Gate | Result |
+|---|---|
+| H1–H2 | Dedicated worktree prepared and approved Hosted Development target verified. |
+| H2-R | Encrypted logical backup and scoped restore verified. Ownership and all six applicable default ACL entries matched after normalizing the disposable platform defaults. |
+| H3 | R6 and R7 applied in order. The registry contains both approved versions. |
+| H4 | Read-only comparison matched the approved schema, 50 constraints, 39 indexes, 40 triggers, 18 RLS policies, and 33 functions including 21 definers. Effective application privileges matched the client role baseline. All 14 anonymous API checks matched expectations, including denial for the private schema. |
+| H5-A–H5-C | Bootstrap prerequisites verified, one confirmed Auth user provisioned, and one active Initial Lead PMO profile committed with its immutable marker. Post-commit inspection confirmed public signup disabled, zero Auth sessions, and an unchanged security catalog and migration registry. Product Owner accepted H5-C. |
+| H6-A–H6-B | Public-schema types generated through the read-only Management API. Ten tables, 88 columns, 17 public-schema foreign keys including two composite keys, and nine public RPCs matched H4. The Auth relation is outside the generated schema. Typed client integration, lint, typecheck, and build were accepted. |
+
+Phase 3 technical implementation is complete. Final Git integration and Phase 3 sign-off are pending H7-B. Phase 4 has not started. Keep detailed operational artifacts outside the public repository.
+
+### Residual risk and validation boundaries
+
+- R7 verifies that the current report matches its latest evidence. Online proof leaves the contents of earlier historical links unverified. Existing audit and review records remain immutable.
+- Directed lock-order inversions can produce `40P01`. Use short `READ COMMITTED` transactions in the documented lock order. Bound retries to replay-safe operations after full rollback, reauthorization, and a fresh state read. Reconcile uncertain commits before retrying.
+- Hosted `service_role` default ACLs differ from the local platform. Hosted catalog inspection found narrower application DML and function execution access for this administrative role. The hosted defaults retain operational rights on public application tables and belong within the server-side trust boundary.
+- The Free Plan recovery baseline had no physical backups and PITR disabled. The accepted logical restore covers the tested database inventory, ownership, and ACLs. Full platform configuration recovery, including Storage, external integrations, and secret dependencies, remains untested.
+- The bootstrap marker records the database session role and change reference. Independent attribution of the individual approving or performing the change depends on administrative audit evidence.
+- Generated types describe shape, nullability, defaults, relationships, and RPC signatures. Database RLS, column privileges, `CHECK` constraints, and workflow guards enforce access and business rules.
+- Genuine-JWT workflow results above are local. Authenticated hosted workflows, login end-to-end, and frontend RBAC remain for a separately authorized next phase. Production deployment has separate approval.
+- The Review Completion denominator remains an open product decision.

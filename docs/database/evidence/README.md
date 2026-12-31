@@ -1,6 +1,6 @@
 # Public database validation evidence
 
-The Product Owner accepted G7 local technical sign-off for PMO Tracker Database Foundation R7. The project is in Phase 3 — Supabase Foundation. Hosted Development migration is **NOT APPLIED**.
+The Product Owner accepted G7 local technical sign-off for PMO Tracker Database Foundation R7. The project is in Phase 3 — Supabase Foundation. Hosted Development R7 and the one-time bootstrap are complete. See the [sanitized hosted acceptance summary](../validation-report.md#hosted-development-acceptance).
 
 | Run | Actual result |
 |---|---|

@@ -1,6 +1,6 @@
 # PMO Tracker database decisions — Revision 7
 
-Phase 3 · Supabase Foundation. The [validation report](validation-report.md) records completed local R7 validation and Product Owner acceptance of G7. Hosted Development migration is **NOT APPLIED**.
+Phase 3 · Supabase Foundation. The [validation report](validation-report.md) records completed local R7 validation and Product Owner acceptance of G7. See the [Hosted Development acceptance](validation-report.md#hosted-development-acceptance) for the later hosted rollout and validation.
 
 The canonical PMO Tracker PRD v1.1 Final in restricted project context, [R6 decisions](revision-6-decisions.md) and approved R7 decisions govern these changes. G5 reproduced writable project identity and timestamps, seven ordinary decisions without version references, and deadlocks in two directed batch patterns. Review Completion remains an open product decision.
 

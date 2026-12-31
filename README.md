@@ -1,6 +1,6 @@
 # PMO Tracker
 
-PMO Tracker adalah aplikasi web internal responsif untuk pemantauan portofolio proyek dan pelaporan PMO. Kode sumber berada di repository GitHub publik. Proyek berada pada **Phase 3 — Supabase Foundation**. Empat halaman modul tersedia sebagai placeholder. Database Revision 7 sudah diimplementasikan dan divalidasi secara lokal.
+PMO Tracker adalah aplikasi web internal responsif untuk pemantauan portofolio proyek dan pelaporan PMO. Kode sumber berada di repository GitHub publik. Proyek berada pada **Phase 3 — Supabase Foundation**. Empat halaman modul tersedia sebagai placeholder. Database Revision 7 sudah divalidasi secara lokal dan diterapkan pada Hosted Development.
 
 **Product Owner:** Imam Fachrul Razi · **Organisasi:** Bitgroup Asia.
 
@@ -19,7 +19,7 @@ Dependency yang terpasang di `package.json` mencakup:
 - Lucide React
 - Supabase JavaScript SDK
 
-SDK dan konfigurasi client Supabase tersedia. Halaman placeholder belum terhubung ke workflow database atau Auth. Database R7 memiliki schema PostgreSQL, profile berbasis Supabase Auth, RLS, privilege kolom, RPC, dan audit. GitHub digunakan sebagai repository. Konfigurasi deployment Vercel belum tersedia di repository ini.
+Client Supabase menggunakan `createClient<Database>()` dengan tipe hasil generasi untuk schema `public`. Halaman placeholder belum terhubung ke workflow database atau Auth. Database R7 memiliki schema PostgreSQL, profile berbasis Supabase Auth, RLS, privilege kolom, RPC, dan audit. GitHub digunakan sebagai repository. Konfigurasi deployment Vercel belum tersedia di repository ini.
 
 ## Struktur repository
 
@@ -35,7 +35,7 @@ SDK dan konfigurasi client Supabase tersedia. Halaman placeholder belum terhubun
 │   ├── assets/                # Aset yang diimpor aplikasi
 │   ├── components/ui/         # Komponen UI bersama
 │   ├── lib/
-│   │   └── supabase/          # Konfigurasi client Supabase (belum dipakai aplikasi)
+│   │   └── supabase/          # Client Supabase dan tipe database hasil generasi
 │   ├── pages/                 # Halaman modul saat ini
 │   ├── App.tsx
 │   ├── index.css
@@ -94,10 +94,12 @@ Keduanya disiapkan untuk konfigurasi Supabase. Karena client Supabase belum digu
 
 **Validasi database lokal selesai dan sign-off teknis lokal G7 untuk R7 telah diterima Product Owner.** Populated upgrade lulus 53/53 assertion pgTAP, 29/29 pemeriksaan concurrency, dan 63/63 pemeriksaan Data API dengan JWT asli. Clean install lulus 167/167 assertion dalam 10 suite. Angka tersebut mencakup pengujian berulang pada jalur instalasi berbeda.
 
-**Hosted Development migration berstatus NOT APPLIED.** Sign-off G7 berlaku untuk database lokal Phase 3. Deployment, bootstrap, dan perpindahan fase memerlukan persetujuan terpisah.
+**Hosted Development R7 sudah diterapkan.** Registry mencatat R6 dan R7, validasi read-only H4 lulus, Initial Lead PMO berhasil dibentuk melalui bootstrap satu kali, dan public signup nonaktif. Product Owner telah menerima integrasi tipe database pada H6-B. Pengujian workflow hosted terautentikasi, login end-to-end, dan RBAC frontend masih menjadi cakupan fase berikutnya.
+
+**Implementasi teknis Phase 3 selesai.** Integrasi Git dan sign-off final menunggu H7-B. Phase 4 belum dimulai. Deployment Production memerlukan persetujuan terpisah. Keputusan lisensi ditunda dan denominator Review Completion masih terbuka.
 
 - [Arsitektur database R7](docs/database/revision-7-architecture.md)
-- [Laporan validasi lokal](docs/database/validation-report.md)
+- [Laporan validasi lokal dan hosted](docs/database/validation-report.md)
 - [Ringkasan bukti validasi publik](docs/database/evidence/README.md)
 - [Runbook Hosted Development](docs/database/hosted-development-runbook.md)
 
